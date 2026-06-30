@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   title: "Ahsan Ali — Agentic AI Engineer & Full-Stack Developer",
   description:
     "I build AI agents, chatbots and full-stack SaaS apps with Python, FastAPI, Next.js and LangChain. Open to freelance projects.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0a12",
 };
 
 export default function RootLayout({

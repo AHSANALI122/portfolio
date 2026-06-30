@@ -13,14 +13,14 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className="relative flex min-h-[100svh] items-center overflow-hidden py-24"
     >
-      {/* 3D accent layer */}
-      <div className="pointer-events-none absolute inset-0 opacity-90 md:pointer-events-auto">
+      {/* 3D accent layer — dimmed on mobile so text stays readable */}
+      <div className="pointer-events-none absolute inset-0 opacity-50 md:opacity-90 md:pointer-events-auto">
         <Scene3D />
       </div>
-      {/* gradient fade so text stays readable */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a12] via-[#0a0a12]/70 to-transparent" />
+      {/* gradient fade: darkens all over on mobile, fades left→right on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a12]/85 via-[#0a0a12]/55 to-[#0a0a12]/85 md:bg-gradient-to-r md:from-[#0a0a12] md:via-[#0a0a12]/70 md:to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
         <motion.p
@@ -36,7 +36,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="max-w-3xl text-5xl font-bold leading-tight tracking-tight md:text-7xl"
+          className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl"
         >
           {profile.name}
         </motion.h1>
@@ -45,7 +45,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-4 bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-2xl font-semibold text-transparent md:text-3xl"
+          className="mt-4 bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-xl font-semibold text-transparent sm:text-2xl md:text-3xl"
         >
           {profile.title}
         </motion.h2>
@@ -54,7 +54,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-5 max-w-xl text-lg text-zinc-300"
+          className="mt-5 max-w-xl text-base text-zinc-300 sm:text-lg"
         >
           {profile.tagline}
         </motion.p>
@@ -63,11 +63,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 flex flex-wrap gap-4"
+          className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 font-medium text-white shadow-lg shadow-fuchsia-900/40 transition hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 font-medium text-white shadow-lg shadow-fuchsia-900/40 transition hover:scale-105"
           >
             <Mail size={18} /> Hire Me
           </a>
@@ -75,7 +75,7 @@ export default function Hero() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-white/5 px-6 py-3 font-medium text-zinc-200 backdrop-blur transition hover:border-zinc-500 hover:bg-white/10"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-700 bg-white/5 px-6 py-3 font-medium text-zinc-200 backdrop-blur transition hover:border-zinc-500 hover:bg-white/10"
           >
             <GithubIcon size={18} /> View GitHub
           </a>
